@@ -58,11 +58,8 @@ void APawnBase::HandleDestruction()
 	// Play death effects Particle, sound and camrea shake
 
 	UGameplayStatics::SpawnEmitterAtLocation(this, DeathParticle, GetActorLocation());
-
-	// Then do unique child overrides
-	// -- PawnTurret - Inform GameMode  Turret died -. then Destroy() self
-
-	// -- PawTank - Inform GameMode Player died -> Then Hide() all components && stop movement Input.
+	UGameplayStatics::SpawnSoundAtLocation(this, DeathSound, GetActorLocation());
+	GetWorld()->GetFirstPlayerController()->ClientPlayCameraShake(DeathShake);
 }
 
 void APawnBase::PawnDestroyed()
